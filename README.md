@@ -37,7 +37,7 @@ XXH64 is also supported: you can use `xxh64`, `xxh64_stream`, `.xxh64_file`.
 
 ### Supported Ruby versions
 
-- MRI 3.1+
+- MRI 3.3+
 
 Note: It doesn't work on JRuby as it uses C extension.
 

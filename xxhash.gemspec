@@ -18,4 +18,6 @@ Gem::Specification.new do |gem|
   gem.test_files    = gem.files.grep(%r{^(test|spec|features)/})
   gem.require_paths = ["lib"]
   gem.extensions    = ["ext/xxhash/extconf.rb"]
+
+  gem.required_ruby_version = ">= 3.3"
 end
