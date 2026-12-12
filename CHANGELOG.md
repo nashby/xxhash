@@ -1,3 +1,12 @@
+### master
+  * **Potentially breaking:** use the full 64-bit seed in `XXhash.xxh64`, `XXhash.xxh64_stream` and `Digest::XXHash64`.
+    Seeds were truncated to 32 bits, so seeds `>= 2**32` produced the same hash as `seed % 2**32`. Hash values change for
+    seeds `>= 2**32` and for negative seeds (e.g. `-1` is now treated as `2**64 - 1`, not `2**32 - 1`); if you persist
+    these hashes, recompute them after upgrading. Results now match the reference xxHash implementation and
+    `XXhash.xxh64_file`. Hashes computed with seeds in `0...2**32` are unchanged. (by [@bardrop](https://github.com/bardrop))
+  * Accept seeds `>= 2**31` in `XXhash.xxh32_file` and `XXhash.xxh64_file` (previously raised `RangeError`). (by [@bardrop](https://github.com/bardrop))
+  * Drop EOL Rubies (3.1, 3.2). Support only MRI 3.3+, enforced via `required_ruby_version`. Test against 3.3, 3.4 and 4.0.
+
 ### 0.7.0 (August 11, 2025)
   * Make it compatible with gcc 15 (by [@lemmuh](https://github.com/lemmuh))
     
